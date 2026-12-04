@@ -1,0 +1,157 @@
+.section-annee {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: calc(100vh - 70px);
+  padding: 48px 6vw 130px;
+  /* léger halo de lumière, comme l'éclairage d'une salle de musée */
+  background: radial-gradient(ellipse at 50% 15%, rgba(255, 255, 255, 0.07), transparent 65%);
+}
+
+.section-annee__annee {
+  grid-area: annee;
+  margin: 0;
+  font-family: "Orbitron", sans-serif;
+  font-weight: 700;
+  font-size: clamp(3rem, 9vw, 7rem);
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: #eac431;
+}
+
+/* Cadre de la photo : passe-partout ivoire + fine bordure dorée */
+.section-annee__cadre {
+  grid-area: photo;
+  justify-self: center;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 14px;
+  background: #f4efe6;
+  border: 2px solid #b8975a;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+}
+
+.section-annee__photo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 56vh;
+  object-fit: contain;
+}
+
+/* Cartel */
+.section-annee__texte {
+  grid-area: texte;
+}
+
+.cartel {
+  font-family: "EB Garamond", Georgia, serif;
+  color: #e9e4d8;
+  padding-left: 24px;
+  border-left: 2px solid #b8975a;
+}
+
+.cartel__auteur {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #eac431;
+}
+
+.cartel__titre {
+  margin: 0 0 20px;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.cartel__corps {
+  font-size: 1.3rem;
+  line-height: 1.7;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.cartel__corps p {
+  margin: 0 0 1em;
+  text-indent: 2em;
+}
+
+.cartel__corps p:last-child {
+  margin-bottom: 0;
+}
+
+/* Photo à gauche, texte à droite */
+.photo-gauche {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "annee annee"
+    "photo texte";
+}
+.photo-gauche .section-annee__annee { justify-self: start; }
+.photo-gauche.portrait { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); }
+
+/* Texte à gauche, photo à droite */
+.photo-droite {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "annee annee"
+    "texte photo";
+}
+.photo-droite .section-annee__annee { justify-self: end; }
+.photo-droite.portrait { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); }
+
+/* Photo au-dessus du texte */
+.photo-haut {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "annee"
+    "photo"
+    "texte";
+}
+.photo-haut .section-annee__annee { justify-self: center; }
+
+/* Texte au-dessus de la photo */
+.photo-bas {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "annee"
+    "texte"
+    "photo";
+}
+.photo-bas .section-annee__annee { justify-self: center; }
+
+.photo-haut .section-annee__texte,
+.photo-bas .section-annee__texte {
+  max-width: 70ch;
+  justify-self: center;
+}
+.section-annee:has(+ .bouton-jeu) {
+  padding-bottom: 32px;
+}
+
+/* Petit écran : tout s'empile (doit rester en dernier) */
+@media (max-width: 800px) {
+  .section-annee.photo-gauche,
+  .section-annee.photo-droite,
+  .section-annee.photo-haut,
+  .section-annee.photo-bas {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "annee"
+      "photo"
+      "texte";
+  }
+  .section-annee .section-annee__annee { justify-self: start; }
+}
+
+@media (max-width: 760px) {
+  .section-annee { padding-bottom: 180px; }
+}
