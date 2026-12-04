@@ -1,0 +1,115 @@
+:root {
+  --cyber-bg: #0b162c;
+  --cyber-surface: #11203d;
+  --cyber-accent: #eac431;
+  --cyber-accent-hover: #f5d34c;
+  --cyber-text: #f1f5f9;
+  --cyber-muted: #94a3b8;
+}
+
+.cyber-wrapper {
+  min-height: 100vh;
+  background-color: var(--cyber-bg);
+  color: var(--cyber-text);
+  font-family: "Courier New", Courier, monospace;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  box-sizing: border-box;
+}
+
+.cyber-card {
+  width: 100%;
+  max-width: 760px;
+  background-color: var(--cyber-surface);
+  border: 2px solid var(--cyber-accent);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 0 25px rgba(234, 196, 49, 0.15);
+  text-align: center;
+}
+
+.cyber-back {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: var(--cyber-accent);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.cyber-back:hover {
+  text-decoration: underline;
+}
+
+.cyber-title {
+  color: var(--cyber-accent);
+  font-size: 1.8rem;
+  margin: 0 0 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+.cyber-subtitle {
+  color: var(--cyber-muted);
+  margin: 0 0 1.75rem;
+  line-height: 1.5;
+}
+
+.cyber-form {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.cyber-input {
+  flex: 1;
+  min-width: 240px;
+  padding: 0.75rem 1rem;
+  background-color: var(--cyber-bg);
+  color: var(--cyber-text);
+  border: 1px solid var(--cyber-accent);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+}
+
+.cyber-input:focus {
+  box-shadow: 0 0 0 3px rgba(234, 196, 49, 0.25);
+}
+
+.cyber-button {
+  padding: 0.75rem 1.5rem;
+  background-color: var(--cyber-accent);
+  color: var(--cyber-bg);
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.cyber-button:hover {
+  background-color: var(--cyber-accent-hover);
+}
+
+.cyber-button:active {
+  transform: scale(0.98);
+}
+
+.cyber-error {
+  margin-top: 1rem;
+  color: #f87171;
+  font-weight: bold;
+}
+
+.cyber-video {
+  width: 100%;
+  max-height: 460px;
+  border-radius: 8px;
+  border: 2px solid var(--cyber-accent);
+  background-color: #000;
+}
